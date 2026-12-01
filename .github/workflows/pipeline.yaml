@@ -21,7 +21,7 @@ env:
   # TESTING_IMAGE_REPOSITORY = '0123456789.dkr.ecr.region.amazonaws.com/repository-name'
   TESTING_REGION: us-east-2
   PROD_STACK_NAME: sam-app-prod
-  PROD_PIPELINE_EXECUTION_ROLE: arn:aws:iam::593469034609:user/SAM
+  PROD_PIPELINE_EXECUTION_ROLE: arn:aws:iam::593469034609:role/aws-sam-cli-managed-prod-oidc-PipelineExecutionRole-Pf7osFvQe1iD
   PROD_CLOUDFORMATION_EXECUTION_ROLE: arn:aws:iam::593469034609:role/aws-sam-cli-managed-prod--CloudFormationExecutionRo-XHUikWaOm0Zo
   PROD_ARTIFACTS_BUCKET: aws-sam-cli-managed-prod-pipeline--artifactsbucket-3e2omyv6f05g
   # If there are functions with "Image" PackageType in your template,
@@ -233,3 +233,4 @@ jobs:
             --s3-bucket ${PROD_ARTIFACTS_BUCKET} \
             --no-fail-on-empty-changeset \
             --role-arn ${PROD_CLOUDFORMATION_EXECUTION_ROLE}
+
